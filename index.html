@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uptown Food Shack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+--orange:#ff6b35;
+--yellow:#ffd166;
+--red:#ff3b30;
+--dark:#111;
+--white:#fff;
+}
+
+body{
+background:#fff8f3;
+color:#222;
+overflow-x:hidden;
+}
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+padding:18px 35px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+border-radius:50px;
+z-index:999;
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:var(--orange);
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+color:white;
+
+background:
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.75)
+),
+url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2070');
+
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:5rem;
+font-weight:900;
+}
+
+.hero p{
+font-size:1.2rem;
+margin:20px auto;
+max-width:700px;
+line-height:1.8;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:linear-gradient(
+135deg,
+var(--orange),
+var(--red)
+);
+border-radius:50px;
+color:white;
+text-decoration:none;
+font-weight:700;
+margin-top:20px;
+}
+
+section{
+padding:90px 10%;
+}
+
+.title{
+text-align:center;
+font-size:3rem;
+margin-bottom:50px;
+color:var(--orange);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+text-align:center;
+margin-top:-60px;
+padding:0 10%;
+}
+
+.stat{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.stat h2{
+color:var(--orange);
+font-size:2rem;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.card h3{
+padding:20px;
+text-align:center;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.menu-box{
+background:white;
+padding:25px;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.menu-box h3{
+color:var(--orange);
+margin-bottom:15px;
+}
+
+.menu-box p{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+
+.about{
+background:white;
+padding:50px;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+text-align:center;
+line-height:2;
+}
+
+.contact{
+background:white;
+padding:50px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.contact p{
+margin:10px 0;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+width:70px;
+height:70px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:32px;
+color:white;
+text-decoration:none;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+z-index:999;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:3rem;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">UPTOWN</div>
+
+<ul>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>UPTOWN FOOD SHACK</h1>
+
+<p>
+Fresh Pizza • Loaded Burgers • Cool Mocktails
+
+Good Food. Good Vibes. Great Moments.
+</p>
+
+<a href="#menu" class="btn">
+Explore Menu
+</a>
+
+</div>
+
+</section>
+
+<div class="stats">
+
+<div class="stat">
+<h2>100+</h2>
+<p>Menu Items</p>
+</div>
+
+<div class="stat">
+<h2>10K+</h2>
+<p>Happy Customers</p>
+</div>
+
+<div class="stat">
+<h2>4.5★</h2>
+<p>Ratings</p>
+</div>
+
+</div>
+
+<section>
+
+<h2 class="title">Best Sellers</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070">
+<h3>Farmhouse Pizza</h3>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=2070">
+<h3>Cheese Burger</h3>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?q=80&w=2070">
+<h3>Creamy Pasta</h3>
+</div>
+
+</div>
+
+</section>
+
+<section id="menu">
+
+<h2 class="title">Popular Menu</h2>
+
+<div class="menu">
+
+<div class="menu-box">
+<h3>🍕 Pizza</h3>
+<p><span>Margherita Pizza</span><span>₹249</span></p>
+<p><span>Farmhouse Pizza</span><span>₹299</span></p>
+<p><span>Paneer Pizza</span><span>₹349</span></p>
+</div>
+
+<div class="menu-box">
+<h3>🍔 Burgers</h3>
+<p><span>Veg Burger</span><span>₹149</span></p>
+<p><span>Cheese Burger</span><span>₹179</span></p>
+<p><span>Paneer Burger</span><span>₹199</span></p>
+</div>
+
+<div class="menu-box">
+<h3>🍝 Pasta</h3>
+<p><span>White Sauce Pasta</span><span>₹249</span></p>
+<p><span>Red Sauce Pasta</span><span>₹249</span></p>
+<p><span>Pink Sauce Pasta</span><span>₹279</span></p>
+</div>
+
+<div class="menu-box">
+<h3>🥤 Coolers</h3>
+<p><span>Virgin Mojito</span><span>₹179</span></p>
+<p><span>Blue Lagoon</span><span>₹199</span></p>
+<p><span>Green Apple Cooler</span><span>₹199</span></p>
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">About Us</h2>
+
+<div class="about">
+
+<p>
+Uptown Food Shack is your favourite destination
+for delicious pizzas, burgers, pasta,
+refreshing coolers and memorable dining experiences.
+
+Come with friends and family and enjoy
+great food with great vibes.
+</p>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="title">Visit Us</h2>
+
+<div class="contact">
+
+<h3>Uptown Food Shack</h3>
+
+<p>
+Nanthi-Malungi-Inodi Rd,
+Mulgaon, Vasai West,
+Khochivade,
+Maharashtra 401201
+</p>
+
+<p>
+📞 +91 98231 71369
+</p>
+
+<a href="tel:+919823171369" class="btn">
+Call Now
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2 style="color:#ff6b35;">
+UPTOWN FOOD SHACK
+</h2>
+
+<p>
+Good Food • Good Vibes • Great Moments
+</p>
+
+</footer>
+
+<a
+href="https://wa.me/919823171369"
+class="whatsapp"
+target="_blank">
+💬
+</a>
+
+</body>
+</html>
